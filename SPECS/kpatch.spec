@@ -1,15 +1,18 @@
 Name:		kpatch
 Version:	0.1.10
-Release:	1%{?dist}
+Release:	3%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
 License:	GPLv2
 URL:		https://github.com/dynup/kpatch
 Source0:	https://github.com/dynup/kpatch/archive/v%{version}.tar.gz
+Patch0:		0002-Support-modprobe-style-names-in-kpatch-load.patch
+Patch1:		0003-Support-modprobe-format-names-in-uninstall.patch
+Patch2:		0003-re-enable-patch-modules-with-checksum-matching.patch
 
 #BuildRequires:
-Requires:		bash kmod dracut
+Requires:		bash kmod dracut binutils
 
 BuildArch:	noarch
 
@@ -22,6 +25,9 @@ patch the kernel without rebooting.
 
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
 
 
 %build
@@ -43,6 +49,12 @@ rm -f %{buildroot}/usr/share/man/man1/kpatch-build.1.gz
 
 
 %changelog
+* Tue Sep 16 2014 Seth Jennings <sjenning@redhat.com> 0.1.10-3
+- support re-enabling forced modules
+
+* Thu Sep 11 2014 Seth Jennings <sjenning@redhat.com> 0.1.10-2
+- support modprobe format names
+
 * Thu Jul 31 2014 Josh Poimboeuf <jpoimboe@redhat.com> 0.1.10-1
 - update to kpatch 0.1.10
 
