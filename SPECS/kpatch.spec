@@ -1,5 +1,5 @@
 Name:		kpatch
-Version:	0.3.1
+Version:	0.3.2
 Release:	1%{?dist}
 Summary:	Dynamic kernel patch manager
 
@@ -42,6 +42,9 @@ rm -f %{buildroot}/usr/share/man/man1/kpatch-build.1.gz
 
 
 %changelog
+* Wed Jun 15 2016 Josh Poimboeuf <jpoimboe@redhat.com> 0.3.2-1
+- update to 0.3.2 (rhbz#1282508)
+
 * Wed Nov 18 2015 Josh Poimboeuf <jpoimboe@redhat.com> 0.3.1-1
 - update to 0.3.1 (rhbz#1282508)
 
