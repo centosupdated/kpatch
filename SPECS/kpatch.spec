@@ -1,5 +1,5 @@
 Name:		kpatch
-Version:	0.3.2
+Version:	0.4.0
 Release:	1%{?dist}
 Summary:	Dynamic kernel patch manager
 
@@ -8,8 +8,7 @@ License:	GPLv2
 URL:		https://github.com/dynup/kpatch
 Source0:	https://github.com/dynup/kpatch/archive/v%{version}.tar.gz
 
-#BuildRequires:
-Requires:		bash kmod binutils
+Requires:	bash kmod binutils
 
 BuildArch:	noarch
 
@@ -42,6 +41,9 @@ rm -f %{buildroot}/usr/share/man/man1/kpatch-build.1.gz
 
 
 %changelog
+* Mon Mar 13 2017 Josh Poimboeuf <jpoimboe@redhat.com> 0.4.0-1
+- update to 0.4.0 (rhbz#1427642)
+
 * Wed Jun 15 2016 Josh Poimboeuf <jpoimboe@redhat.com> 0.3.2-1
 - update to 0.3.2 (rhbz#1282508)
 
