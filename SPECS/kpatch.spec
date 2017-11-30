@@ -1,12 +1,13 @@
 Name:		kpatch
 Version:	0.4.0
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
 License:	GPLv2
 URL:		https://github.com/dynup/kpatch
 Source0:	https://github.com/dynup/kpatch/archive/v%{version}.tar.gz
+Patch0:		0001-kpatch-add-ABI-backwards-compatibility.patch
 
 Requires:	bash kmod binutils
 
@@ -21,6 +22,7 @@ patch the kernel without rebooting.
 
 %prep
 %setup -q
+%patch0 -p1
 
 
 %build
@@ -41,6 +43,9 @@ rm -f %{buildroot}/usr/share/man/man1/kpatch-build.1.gz
 
 
 %changelog
+* Wed Oct 18 2017 Josh Poimboeuf <jpoimboe@redhat.com> 0.4.0-2
+- fix backwards compatibility with RHEL 7.3 patches (rhbz#1497735)
+
 * Mon Mar 13 2017 Josh Poimboeuf <jpoimboe@redhat.com> 0.4.0-1
 - update to 0.4.0 (rhbz#1427642)
 
