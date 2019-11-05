@@ -1,6 +1,6 @@
 Name:		kpatch
 Version:	0.6.1
-Release:	1%{?dist}
+Release:	5%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -8,6 +8,9 @@ License:	GPLv2
 URL:		https://github.com/dynup/kpatch
 Source0:	https://github.com/dynup/kpatch/archive/v%{version}.tar.gz
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
+Patch1:		0002-contrib-service-don-t-unload-modules-on-stop.patch
+Patch2:		0003-kpatch-script-don-t-fail-if-module-already-loaded-en.patch
+Patch3:		0004-kpatch-clarify-unload-unsupport.patch
 
 Requires:	bash kmod binutils
 
@@ -15,7 +18,7 @@ BuildArch:	noarch
 
 
 %description
-kpatch is a dynamic kernel patch module manager.  It allows the user to manage
+kpatch is a live kernel patch module manager.  It allows the user to manage
 a collection of binary kernel patch modules which can be used to dynamically
 patch the kernel without rebooting.
 
@@ -23,6 +26,9 @@ patch the kernel without rebooting.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 
 %build
@@ -43,6 +49,18 @@ rm -f %{buildroot}/usr/share/man/man1/kpatch-build.1.gz
 
 
 %changelog
+* Wed Aug 28 2019 Joe Lawrence <joe.lawrence@redhat.com> 0.6.1-5
+- kpatch: clarify that "kpatch unload" isn't supported (rhbz#1746461)
+
+* Sun Jun 23 2019 Joe Lawrence <joe.lawrence@redhat.com> 0.6.1-4
+- kpatch script: don't fail if module already loaded+enabled (rhbz#1719305)
+
+* Wed Jun 12 2019 Joe Lawrence <joe.lawrence@redhat.com> 0.6.1-3
+- kpatch: patches shouldn't be unloaded on system shutdown (rhbz#1719305)
+
+* Wed Jun 5 2019 Josh Poimboeuf <jpoimboe@redhat.com> 0.6.1-2
+- CI gating test (rhbz#1717417)
+
 * Tue Aug 14 2018 Joe Lawrence <joe.lawrence@redhat.com> 0.6.1-1
 - update to 0.6.1 (rhbz#1615880)
 
