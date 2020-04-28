@@ -1,6 +1,6 @@
 Name:		kpatch
 Version:	0.6.1
-Release:	5%{?dist}
+Release:	6%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -11,6 +11,7 @@ Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-contrib-service-don-t-unload-modules-on-stop.patch
 Patch2:		0003-kpatch-script-don-t-fail-if-module-already-loaded-en.patch
 Patch3:		0004-kpatch-clarify-unload-unsupport.patch
+Patch4:		0005-Fix-livepatch-enabled-kernel-detection-in-kpatch-scr.patch
 
 Requires:	bash kmod binutils
 
@@ -29,6 +30,7 @@ patch the kernel without rebooting.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
 
 
 %build
@@ -49,6 +51,9 @@ rm -f %{buildroot}/usr/share/man/man1/kpatch-build.1.gz
 
 
 %changelog
+* Tue Oct 22 2019 Yannick Cote <ycote@redhat.com> 0.6.1-6
+- fix patch loading issue caused by recent kernel rebase (rhbz#1754679)
+
 * Wed Aug 28 2019 Joe Lawrence <joe.lawrence@redhat.com> 0.6.1-5
 - kpatch: clarify that "kpatch unload" isn't supported (rhbz#1746461)
 
