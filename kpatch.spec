@@ -42,7 +42,7 @@ Requires:	python3-dnf python3-hawkey
 Provides:	kpatch-dnf
 
 %description -n kpatch-dnf
-kpatch-dnf is a DNF plugin than manages subcription to kpatch-patch updates.
+kpatch-dnf is a DNF plugin that manages subscription to kpatch-patch updates.
 When enabled, kernel packages are automatically subscribed to corresponding
 kpatch-patch packages updates.
 
