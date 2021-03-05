@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.2
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -86,7 +86,7 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
-* Fri Mar 05 2021 Joe Lawrence <joe.lawrence@redhat.com> 0.9.2-3
+* Fri Mar 05 2021 Joe Lawrence <joe.lawrence@redhat.com> 0.9.2-4
 - Fix kpatch-dnf package description typos (rhbz#1934292)
 
 * Mon Jan 04 2021 Julien Thierry <jthierry@redhat.com> 0.9.2-2
