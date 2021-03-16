@@ -36,7 +36,6 @@ patch the kernel without rebooting.
 %package -n kpatch-dnf
 Summary:	kpatch-patch manager plugin for DNF
 Version:	%kpatch_dnf_ver
-Release:	4%{?dist}
 BuildRequires:	python3-devel python3-dnf
 Requires:	python3-dnf python3-hawkey
 Provides:	kpatch-dnf
