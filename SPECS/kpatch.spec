@@ -1,8 +1,8 @@
 %define kpatch_dnf_ver	0.2
 
 Name:		kpatch
-Version:	0.9.2
-Release:	5.1%{?dist}
+Version:	0.9.3
+Release:	1.1%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -14,10 +14,9 @@ Source1:	kpatch-dnf-v%{kpatch_dnf_ver}.tar.gz
 # RHEL-only
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
-Patch2:		0003-kpatch-cleanup-install-directory.patch
 
-# Upstream backports
-Patch100:	0100-kpatch-wait-for-module-ref-counts-on-unload.patch
+# Hyperscale only
+Patch100:       ignore-printk_index.patch
 
 # kpatch-dnf backports
 Patch200:	0200-Makefile-set-install-permission-modes.patch
@@ -30,7 +29,7 @@ patch the kernel without rebooting.
 %package -n kpatch-runtime
 Summary:        Dynamic kernel patch manager
 Requires:       bash kmod binutils
-Recommends:     kpatch-dnf
+Suggests:       kpatch-dnf
 Provides:       kpatch
 BuildArch:      noarch
 
@@ -62,7 +61,6 @@ kpatch-build is a tool to build patches for kpatch.
 %setup -q
 %patch0 -p1
 %patch1 -p1
-%patch2 -p1
 %patch100 -p1
 
 %setup -D -T -a 1
@@ -104,6 +102,11 @@ echo -e "\t$ dnf kpatch auto"
 %{_mandir}/man1/kpatch-build.1*
 
 %changelog
+* Wed May  5 2021 Davide Cavalca <dcavalca@fb.com> - 0.9.3-1.1
+- Update to 0.9.3 and drop upstreamed patches
+- Downgrade kpatch-dnf dependency to a Suggests
+- Add patch to ignore .printk_index sections
+
 * Wed May  5 2021 Davide Cavalca <dcavalca@fb.com> - 0.9.2-5.1
 - Add kpatch-build arched subpackage
 - Add kpatch-runtime noarch subpackage to provide kpatch
