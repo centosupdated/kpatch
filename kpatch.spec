@@ -1,8 +1,8 @@
-%define kpatch_dnf_ver	0.2
+%define kpatch_dnf_ver	0.3
 
 Name:		kpatch
-Version:	0.9.2
-Release:	5%{?dist}
+Version:	0.9.3
+Release:	1%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -15,11 +15,11 @@ Source1:	kpatch-dnf-v%{kpatch_dnf_ver}.tar.gz
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
 
-# Upstream backports
-Patch100:	0100-kpatch-wait-for-module-ref-counts-on-unload.patch
+# Upstream backports (inactive -- for future reference)
+#Patch100:	0100-kpatch-wait-for-module-ref-counts-on-unload.patch
 
-# kpatch-dnf backports
-Patch200:	0200-Makefile-set-install-permission-modes.patch
+# kpatch-dnf backports (inactive -- for future reference)
+#Patch200:	0200-foo-bar-etcetera.patch
 
 Requires:	bash kmod binutils
 Recommends:	kpatch-dnf
@@ -49,12 +49,15 @@ kpatch-patch packages updates.
 %setup -q
 %patch0 -p1
 %patch1 -p1
-%patch100 -p1
+# Use this to apply upstream patches to kpatch (inactive)
+#%patch100 -p1
 
 %setup -D -T -a 1
-cd kpatch-dnf-%{kpatch_dnf_ver}
-%patch200 -p1
-cd ..
+
+# Use this to apply patches to kpatch-dnf (inactive)
+#cd kpatch-dnf-%{kpatch_dnf_ver}
+#%patch200 -p1
+#cd ..
 
 %build
 make -C man
@@ -85,6 +88,9 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Tue May 18 2021 Joel Savitz <jsavitz@redhat.com> - 0.9.3-1
+- Rebase to latest upstream
+
 * Fri Apr 16 2021 Mohan Boddu <mboddu@redhat.com> - 0.9.2-5
 - Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
 
