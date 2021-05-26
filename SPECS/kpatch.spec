@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.3
-Release:	1.1%{?dist}
+Release:	1.2%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -16,7 +16,10 @@ Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
 
 # Hyperscale only
-Patch100:       ignore-printk_index.patch
+Patch50:        ignore-printk_index.patch
+
+# Upstream backports
+Patch100:       https://github.com/dynup/kpatch/pull/1183.patch
 
 # kpatch-dnf backports
 Patch200:	0200-Makefile-set-install-permission-modes.patch
@@ -61,6 +64,7 @@ kpatch-build is a tool to build patches for kpatch.
 %setup -q
 %patch0 -p1
 %patch1 -p1
+%patch50 -p1
 %patch100 -p1
 
 %setup -D -T -a 1
@@ -102,6 +106,9 @@ echo -e "\t$ dnf kpatch auto"
 %{_mandir}/man1/kpatch-build.1*
 
 %changelog
+* Wed May 26 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.3-1.2
+- Backport PR#1183 to add support for atomic replace of cumulative patches
+
 * Wed May  5 2021 Davide Cavalca <dcavalca@fb.com> - 0.9.3-1.1
 - Update to 0.9.3 and drop upstreamed patches
 - Downgrade kpatch-dnf dependency to a Suggests
