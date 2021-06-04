@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.3
-Release:	1.3%{?dist}
+Release:	1.4%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -14,10 +14,6 @@ Source1:	kpatch-dnf-v%{kpatch_dnf_ver}.tar.gz
 # RHEL-only
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
-
-# Hyperscale only
-Patch50:        ignore-printk_index.patch
-Patch51:        ignore-section-pi.patch
 
 # Upstream backports
 Patch100:       https://github.com/dynup/kpatch/pull/1183.patch
@@ -65,8 +61,6 @@ kpatch-build is a tool to build patches for kpatch.
 %setup -q
 %patch0 -p1
 %patch1 -p1
-%patch50 -p1
-%patch51 -p1
 %patch100 -p1
 
 %setup -D -T -a 1
@@ -108,6 +102,9 @@ echo -e "\t$ dnf kpatch auto"
 %{_mandir}/man1/kpatch-build.1*
 
 %changelog
+* Fri Jun  4 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.3-1.4
+- Drop patches to ignore.printk_index and _pi.* sections
+
 * Wed May 26 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.3-1.3
 - Add patch to ignore _pi.* sections
 
