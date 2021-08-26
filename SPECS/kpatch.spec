@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.4
-Release:	1.1%{?dist}
+Release:	1.5%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -98,6 +98,9 @@ echo -e "\t$ dnf kpatch auto"
 %{_mandir}/man1/kpatch-build.1*
 
 %changelog
+* Thu Aug 26 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.4-1.5
+- Bump extrarev to ensure kpatch-dnf has a unique NEVRA
+
 * Thu Aug 26 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.4-1.1
 - Update to 0.9.4 and drop upstreamed patches
 
