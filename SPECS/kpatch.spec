@@ -1,8 +1,8 @@
 %define kpatch_dnf_ver	0.2
 
 Name:		kpatch
-Version:	0.9.3
-Release:	1.4%{?dist}
+Version:	0.9.4
+Release:	1.1%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -14,9 +14,6 @@ Source1:	kpatch-dnf-v%{kpatch_dnf_ver}.tar.gz
 # RHEL-only
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
-
-# Upstream backports
-Patch100:       https://github.com/dynup/kpatch/pull/1183.patch
 
 # kpatch-dnf backports
 Patch200:	0200-Makefile-set-install-permission-modes.patch
@@ -61,7 +58,6 @@ kpatch-build is a tool to build patches for kpatch.
 %setup -q
 %patch0 -p1
 %patch1 -p1
-%patch100 -p1
 
 %setup -D -T -a 1
 cd kpatch-dnf-%{kpatch_dnf_ver}
@@ -102,6 +98,9 @@ echo -e "\t$ dnf kpatch auto"
 %{_mandir}/man1/kpatch-build.1*
 
 %changelog
+* Thu Aug 26 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.4-1.1
+- Update to 0.9.4 and drop upstreamed patches
+
 * Fri Jun  4 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.3-1.4
 - Drop patches to ignore.printk_index and _pi.* sections
 
