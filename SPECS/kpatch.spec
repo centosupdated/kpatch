@@ -54,6 +54,8 @@ kpatch-patch packages updates.
 %package -n kpatch-build
 Summary:	Build tool for kpatch
 BuildRequires:	gcc kernel-devel elfutils elfutils-devel
+ExcludeArch:	aarch64
+
 %description -n kpatch-build
 kpatch-build is a tool to build patches for kpatch.
 
