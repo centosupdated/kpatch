@@ -1,8 +1,8 @@
-%define kpatch_dnf_ver	0.2
+%define kpatch_dnf_ver	0.4
 
 Name:		kpatch
-Version:	0.9.2
-Release:	5%{?dist}
+Version:	0.9.4
+Release:	1%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -14,13 +14,12 @@ Source1:	kpatch-dnf-v%{kpatch_dnf_ver}.tar.gz
 # RHEL-only
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
-Patch2:		0003-kpatch-cleanup-install-directory.patch
 
 # Upstream backports
-Patch100:	0100-kpatch-wait-for-module-ref-counts-on-unload.patch
+#Patch100:	0100-xxx.patch
 
 # kpatch-dnf backports
-Patch200:	0200-Makefile-set-install-permission-modes.patch
+#Patch200:	0200-xxx.patch
 
 Requires:	bash kmod binutils
 Recommends:	kpatch-dnf
@@ -50,12 +49,9 @@ kpatch-patch packages updates.
 %setup -q
 %patch0 -p1
 %patch1 -p1
-%patch2 -p1
-%patch100 -p1
 
 %setup -D -T -a 1
 cd kpatch-dnf-%{kpatch_dnf_ver}
-%patch200 -p1
 cd ..
 
 %build
@@ -87,6 +83,9 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Thu Sep 23 2021 Artem Savkov <asavkov@redhat.com> 0.9.4-1
+- Update kpatch utility to 0.9.4 and kpatch-dnf to 0.4 (rhbz#2006841)
+
 * Mon Mar 15 2021 Artem Savkov <asavkov@redhat.com> 0.9.2-5
 - Cleanup /var/lib/kpatch directory on uninstall (rhbz#1930108)
 
