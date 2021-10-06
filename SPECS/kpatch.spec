@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.2
-Release:	3%{?dist}
+Release:	5%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -14,6 +14,7 @@ Source1:	kpatch-dnf-v%{kpatch_dnf_ver}.tar.gz
 # RHEL-only
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
+Patch2:		0003-kpatch-cleanup-install-directory.patch
 
 # Upstream backports
 Patch100:	0100-kpatch-wait-for-module-ref-counts-on-unload.patch
@@ -36,13 +37,12 @@ patch the kernel without rebooting.
 %package -n kpatch-dnf
 Summary:	kpatch-patch manager plugin for DNF
 Version:	%kpatch_dnf_ver
-Release:	3%{?dist}
 BuildRequires:	python3-devel python3-dnf
 Requires:	python3-dnf python3-hawkey
 Provides:	kpatch-dnf
 
 %description -n kpatch-dnf
-kpatch-dnf is a DNF plugin than manages subcription to kpatch-patch updates.
+kpatch-dnf is a DNF plugin that manages subscription to kpatch-patch updates.
 When enabled, kernel packages are automatically subscribed to corresponding
 kpatch-patch packages updates.
 
@@ -50,6 +50,7 @@ kpatch-patch packages updates.
 %setup -q
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 %patch100 -p1
 
 %setup -D -T -a 1
@@ -86,6 +87,12 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Mon Mar 15 2021 Artem Savkov <asavkov@redhat.com> 0.9.2-5
+- Cleanup /var/lib/kpatch directory on uninstall (rhbz#1930108)
+
+* Thu Mar 11 2021 Joe Lawrence <joe.lawrence@redhat.com> 0.9.2-4
+- Fix kpatch-dnf package description typos (rhbz#1934293)
+
 * Mon Jan 04 2021 Julien Thierry <jthierry@redhat.com> 0.9.2-3
 - Remove kpatch-dnf dependency on python3 (rhbz#1912224)
 
