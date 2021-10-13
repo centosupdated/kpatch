@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.4
-Release:	1.6%{?dist}
+Release:	1.7%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -14,6 +14,9 @@ Source1:	kpatch-dnf-v%{kpatch_dnf_ver}.tar.gz
 # RHEL-only
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
+
+# Upstream backports
+Patch100:       https://github.com/dynup/kpatch/pull/1231.patch
 
 # kpatch-dnf backports
 Patch200:	0200-Makefile-set-install-permission-modes.patch
@@ -58,6 +61,7 @@ kpatch-build is a tool to build patches for kpatch.
 %setup -q
 %patch0 -p1
 %patch1 -p1
+%patch100 -p1
 
 %setup -D -T -a 1
 cd kpatch-dnf-%{kpatch_dnf_ver}
@@ -98,6 +102,9 @@ echo -e "\t$ dnf kpatch auto"
 %{_mandir}/man1/kpatch-build.1*
 
 %changelog
+* Wed Oct 13 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.4-1.7
+- Backport PR#1231 for clang PGO support
+
 * Fri Aug 27 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.4-1.6
 - Add Obsoletes to properly replace kpatch with kpatch-runtime on upgrades
 
