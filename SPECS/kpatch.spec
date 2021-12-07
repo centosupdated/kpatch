@@ -1,8 +1,8 @@
-%define kpatch_dnf_ver	0.3
+%define kpatch_dnf_ver	0.4
 
 Name:		kpatch
-Version:	0.9.3
-Release:	3%{?dist}
+Version:	0.9.4
+Release:	1%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -16,7 +16,7 @@ Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
 
 # Upstream backports (inactive -- for future reference)
-Patch100:	0100-kpatch-Sync-signal-subcmd-usage-output-with-manpage.patch
+#Patch100:	0100-xxx.patch
 
 # kpatch-dnf backports (inactive -- for future reference)
 #Patch200:	0200-foo-bar-etcetera.patch
@@ -50,7 +50,7 @@ kpatch-patch packages updates.
 %patch0 -p1
 %patch1 -p1
 # Use this to apply upstream patches to kpatch
-%patch100 -p1
+#%patch100 -p1
 
 %setup -D -T -a 1
 
@@ -88,6 +88,9 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Wed Sep 29 2021 Artem Savkov <asavkov@redhat.com> - 0.9.4-1
+- Rebase to 0.9.4
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.9.3-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
