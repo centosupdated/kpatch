@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.6
-Release:	1.1%{?dist}
+Release:	1.8%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -107,6 +107,9 @@ echo -e "\t$ dnf kpatch auto"
 %{_mandir}/man1/kpatch-build.1*
 
 %changelog
+* Tue Apr 12 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.9.6-1.8
+- Fix release
+
 * Tue Apr 12 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.9.6-1.1
 - Update to 0.9.6
 
