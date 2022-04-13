@@ -1,8 +1,8 @@
 %define kpatch_dnf_ver	0.2
 
 Name:		kpatch
-Version:	0.9.4
-Release:	1.7%{?dist}
+Version:	0.9.6
+Release:	1.1%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -107,6 +107,9 @@ echo -e "\t$ dnf kpatch auto"
 %{_mandir}/man1/kpatch-build.1*
 
 %changelog
+* Tue Apr 12 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.9.6-1.1
+- Update to 0.9.6
+
 * Wed Oct 13 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.4-1.7
 - Backport PR#1231 for clang PGO support
 - Exclude aarch64 and s390x as kpatch is not supported there
