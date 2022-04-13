@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.6
-Release:	1.8%{?dist}
+Release:	2.9%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -80,14 +80,14 @@ cd ..
 
 %install
 make install PREFIX=/usr DESTDIR=%{buildroot}
-make install PREFIX=/usr DESTDIR=%{buildroot}
-make install PREFIX=/usr DESTDIR=%{buildroot}
+mkdir -p %{buildroot}/%{_sharedstatedir}/kpatch
 
 make install PREFIX=/usr DESTDIR=%{buildroot} PYTHONSITES=%{python3_sitelib} -C kpatch-dnf-%{kpatch_dnf_ver}
 
 %files -n kpatch-runtime
 %{_sbindir}/kpatch
 %{_usr}/lib/systemd/system/kpatch.service
+%{_sharedstatedir}/kpatch
 %doc %{_mandir}/man1/kpatch.1.gz
 
 %files -n kpatch-dnf
@@ -107,11 +107,18 @@ echo -e "\t$ dnf kpatch auto"
 %{_mandir}/man1/kpatch-build.1*
 
 %changelog
+* Wed Apr 13 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.9.6-2.9
+- Merge upstream changes from kpatch-0.9.4-2.el8
+- Refresh PR#1231 patch
+
 * Tue Apr 12 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.9.6-1.8
 - Fix release
 
 * Tue Apr 12 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.9.6-1.1
 - Update to 0.9.6
+
+* Fri Jan 14 2022 Yannick Cote <ycote@redhat.com> 0.9.4-2
+- Add /usr/lib/kpatch to install and files list to appease SELinux (rhbz#2022123)
 
 * Wed Oct 13 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.4-1.7
 - Backport PR#1231 for clang PGO support
