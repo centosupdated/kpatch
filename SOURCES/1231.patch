@@ -1,4 +1,4 @@
-From 909d7a656bb5e638bb199b8abd1c5b221b873793 Mon Sep 17 00:00:00 2001
+From ac947f20de981a0da0b63521894cb5777fc10fa3 Mon Sep 17 00:00:00 2001
 From: Song Liu <songliubraving@fb.com>
 Date: Wed, 13 Oct 2021 00:10:20 -0700
 Subject: [PATCH 1/2] create-diff-object: compare section name with
@@ -48,7 +48,7 @@ index 826741d0..319ed68d 100644
  
  			if (is_special_static(is_rela_section(sec_orig) ?
 
-From 0223fa3ab3efc1bed18cff7acf470185e2e66406 Mon Sep 17 00:00:00 2001
+From 085cf5d21aa4f61b617f7a51fdede34ec1061ece Mon Sep 17 00:00:00 2001
 From: Song Liu <songliubraving@fb.com>
 Date: Wed, 13 Oct 2021 01:03:55 -0700
 Subject: [PATCH 2/2] kpatch-build: add support for clang pgo
