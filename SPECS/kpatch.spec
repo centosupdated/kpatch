@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.4
-Release:	2%{?dist}
+Release:	3%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -14,6 +14,7 @@ Source1:	kpatch-dnf-v%{kpatch_dnf_ver}.tar.gz
 # RHEL-only
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
+Patch2:		0003-do-not-rm-selinux-rpm-owned-directory.patch
 
 # Upstream backports (inactive -- for future reference)
 #Patch100:	0100-xxx.patch
@@ -49,6 +50,7 @@ kpatch-patch packages updates.
 %setup -q
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 # Use this to apply upstream patches to kpatch
 #%patch100 -p1
 
@@ -90,6 +92,9 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Fri Jun 10 2022 Yannick Cote <ycote@redhat.com> 0.9.4-3
+- Do not rm selinux rpm owned directory (rhbz#2053413)
+
 * Thu Jan 27 2022 Yannick Cote <ycote@redhat.com> 0.9.4-2
 - Add /usr/lib/kpatch to install and files list to appease SELinux (rhbz#2030004)
 
