@@ -1,8 +1,8 @@
-%define kpatch_dnf_ver	0.3
+%define kpatch_dnf_ver	0.4
 
 Name:		kpatch
 Version:	0.9.4
-Release:	1.6%{?dist}
+Release:	3%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -14,9 +14,10 @@ Source1:	kpatch-dnf-v%{kpatch_dnf_ver}.tar.gz
 # RHEL-only
 Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
+Patch2:		0003-do-not-rm-selinux-rpm-owned-directory.patch
 
 # Upstream backports (inactive -- for future reference)
-#Patch100:	0100-kpatch-Sync-signal-subcmd-usage-output-with-manpage.patch
+#Patch100:	0100-xxx.patch
 
 # kpatch-dnf backports (inactive -- for future reference)
 #Patch200:	0200-foo-bar-etcetera.patch
@@ -25,6 +26,14 @@ Patch1:		0002-kpatch-clarify-unload-unsupport.patch
 kpatch is a live kernel patch module manager.  It allows the user to manage
 a collection of binary kernel patch modules which can be used to dynamically
 patch the kernel without rebooting.
+
+%package -n kpatch-build
+Summary:	Build tool for kpatch
+BuildRequires:	gcc kernel-devel elfutils elfutils-devel
+ExcludeArch:	aarch64
+
+%description -n kpatch-build
+kpatch-build is a tool to build patches for kpatch.
 
 %package -n kpatch-runtime
 Summary:	Dynamic kernel patch manager
@@ -40,7 +49,7 @@ a collection of binary kernel patch modules which can be used to dynamically
 patch the kernel without rebooting.
 
 %package -n kpatch-dnf
-Summary:	kpatch-patch manager plugin for DNF
+Summary:	patch-patch manager plugin for DNF
 Version:	%kpatch_dnf_ver
 BuildRequires:	python3-devel python3-dnf
 Requires:	python3-dnf python3-hawkey
@@ -52,18 +61,11 @@ kpatch-dnf is a DNF plugin that manages subscription to kpatch-patch updates.
 When enabled, kernel packages are automatically subscribed to corresponding
 kpatch-patch packages updates.
 
-%package -n kpatch-build
-Summary:	Build tool for kpatch
-BuildRequires:	gcc kernel-devel elfutils elfutils-devel
-ExcludeArch:	aarch64
-
-%description -n kpatch-build
-kpatch-build is a tool to build patches for kpatch.
-
 %prep
 %setup -q
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 # Use this to apply upstream patches to kpatch
 #%patch100 -p1
 
@@ -81,12 +83,20 @@ make -C kpatch-dnf-%{kpatch_dnf_ver}
 
 %install
 make install PREFIX=/usr DESTDIR=%{buildroot}
+mkdir -p %{buildroot}/%{_sharedstatedir}/kpatch
 
 make install PREFIX=/usr DESTDIR=%{buildroot} PYTHONSITES=%{python3_sitelib} -C kpatch-dnf-%{kpatch_dnf_ver}
+
+%files -n kpatch-build
+%{_bindir}/kpatch-build
+%{_libexecdir}/%{name}
+%{_datadir}/%{name}
+%{_mandir}/man1/kpatch-build.1*
 
 %files -n kpatch-runtime
 %{_sbindir}/kpatch
 %{_usr}/lib/systemd/system/kpatch.service
+%{_sharedstatedir}/kpatch
 %doc %{_mandir}/man1/kpatch.1.gz
 
 %files -n kpatch-dnf
@@ -99,13 +109,16 @@ make install PREFIX=/usr DESTDIR=%{buildroot} PYTHONSITES=%{python3_sitelib} -C 
 echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
-%files -n kpatch-build
-%{_bindir}/kpatch-build
-%{_libexecdir}/%{name}
-%{_datadir}/%{name}
-%{_mandir}/man1/kpatch-build.1*
-
 %changelog
+* Fri Jun 10 2022 Yannick Cote <ycote@redhat.com> 0.9.4-3
+- Do not rm selinux rpm owned directory (rhbz#2053413)
+
+* Thu Jan 27 2022 Yannick Cote <ycote@redhat.com> 0.9.4-2
+- Add /usr/lib/kpatch to install and files list to appease SELinux (rhbz#2030004)
+
+* Wed Sep 29 2021 Artem Savkov <asavkov@redhat.com> - 0.9.4-1
+- Rebase to 0.9.4
+
 * Fri Sep 03 2021 Davide Cavalca <dcavalca@centosproject.org> - 0.9.4-1.6
 - Sync with c8s-sig-hyperscale
 - Update to 0.9.4
