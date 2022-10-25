@@ -1,8 +1,8 @@
 %define kpatch_dnf_ver	0.4
 
 Name:		kpatch
-Version:	0.9.4
-Release:	3%{?dist}
+Version:	0.9.7
+Release:	1.1%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -16,8 +16,16 @@ Patch0:		0001-contrib-disable-upstart-kpatch.conf-install.patch
 Patch1:		0002-kpatch-clarify-unload-unsupport.patch
 Patch2:		0003-do-not-rm-selinux-rpm-owned-directory.patch
 
-# Upstream backports (inactive -- for future reference)
-#Patch100:	0100-xxx.patch
+# Upstream backports
+Patch100:	0100-kpatch-build-for-clang-use-.strtab-if-no-.shstrtab.patch
+Patch101:	0101-create-diff-object-ignore-clang-s-.llvm_addrsig-sect.patch
+Patch102:	0102-create-diff-object-ignore-.llvm.-sections.patch
+Patch103:	0103-gcc-plugin-update-headers-for-gcc-12.patch
+Patch104:	0104-kpatch-cc-Add-more-file-ignores.patch
+Patch105:	0105-kpatch-build-Add-find_kobj-short-circuit-for-OOT-mod.patch
+Patch106:	0106-kpatch-build-support-Linux-5.19-.cmd-file-format.patch
+Patch107:	0107-create-diff-object-compare-section-name-with-kpatch_.patch
+Patch108:	0108-kpatch-build-add-support-for-clang-pgo.patch
 
 # kpatch-dnf backports (inactive -- for future reference)
 #Patch200:	0200-foo-bar-etcetera.patch
@@ -67,7 +75,15 @@ kpatch-patch packages updates.
 %patch1 -p1
 %patch2 -p1
 # Use this to apply upstream patches to kpatch
-#%patch100 -p1
+%patch100 -p1
+%patch101 -p1
+%patch102 -p1
+%patch103 -p1
+%patch104 -p1
+%patch105 -p1
+%patch106 -p1
+%patch107 -p1
+%patch108 -p1
 
 %setup -D -T -a 1
 
@@ -110,6 +126,10 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Tue Oct 25 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.9.7-1.1
+- Update to 0.9.7
+- Backport patches for clang PGO
+
 * Fri Jun 10 2022 Yannick Cote <ycote@redhat.com> 0.9.4-3
 - Do not rm selinux rpm owned directory (rhbz#2053413)
 
