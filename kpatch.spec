@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.7
-Release:	1.1%{?dist}
+Release:	2.1%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -57,8 +57,8 @@ a collection of binary kernel patch modules which can be used to dynamically
 patch the kernel without rebooting.
 
 %package -n kpatch-dnf
-Summary:	patch-patch manager plugin for DNF
-Version:	%kpatch_dnf_ver
+Summary:	kpatch-patch manager plugin for DNF
+Version:	%{version}_%{kpatch_dnf_ver}
 BuildRequires:	python3-devel python3-dnf
 Requires:	python3-dnf python3-hawkey
 Provides:	kpatch-dnf
@@ -126,6 +126,15 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Wed Dec 07 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.9.7-2.1
+- Merge upstream changes into Hyperscale
+
+* Wed Nov 16 2022 Yannick Cote <ycote@redhat.com> 0.9.7-2
+- augment kpatch-dnf package versioning to satisfy build (rhbz#2121212)
+
+* Wed Nov 09 2022 Yannick Cote <ycote@redhat.com> 0.9.7-1
+- rebase kpatch user utility code to v0.9.7 (rhbz#2121212)
+
 * Tue Oct 25 2022 Davide Cavalca <dcavalca@centosproject.org> - 0.9.7-1.1
 - Update to 0.9.7
 - Backport patches for clang PGO
