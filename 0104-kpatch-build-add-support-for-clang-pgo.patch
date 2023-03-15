@@ -1,7 +1,7 @@
-From db5d32876a6c89454aab9e8e9412435fc5b3facd Mon Sep 17 00:00:00 2001
+From 19c4942a1415d0f99c910949ba55c95ddcc5a976 Mon Sep 17 00:00:00 2001
 From: Song Liu <songliubraving@fb.com>
 Date: Wed, 13 Oct 2021 01:03:55 -0700
-Subject: [PATCH 108/108] kpatch-build: add support for clang pgo
+Subject: [PATCH 104/107] kpatch-build: add support for clang pgo
 
 For clang with Profile-Guided Optimization (PGO), profile data is needed
 to compile the livepatch properly. Add option -p|--profile-data, which
@@ -14,7 +14,7 @@ Signed-off-by: Song Liu <songliubraving@fb.com>
  1 file changed, 20 insertions(+), 1 deletion(-)
 
 diff --git a/kpatch-build/kpatch-build b/kpatch-build/kpatch-build
-index bec8010..13bccab 100755
+index f712578..fc9f92b 100755
 --- a/kpatch-build/kpatch-build
 +++ b/kpatch-build/kpatch-build
 @@ -677,9 +677,10 @@ usage() {
@@ -40,7 +40,7 @@ index bec8010..13bccab 100755
  	*)
  		[[ "$1" = "--" ]] && shift && continue
  		[[ ! -f "$1" ]] && die "patch file '$1' not found"
-@@ -1056,6 +1061,16 @@ fi
+@@ -1073,6 +1078,16 @@ fi
  
  if [[ -n "$CONFIG_CC_IS_CLANG" ]]; then
  	echo "WARNING: Clang support is experimental"
@@ -57,7 +57,7 @@ index bec8010..13bccab 100755
  fi
  
  if [[ "$SKIPCOMPILERCHECK" -eq 0 ]]; then
-@@ -1107,6 +1122,10 @@ declare -a MAKEVARS
+@@ -1124,6 +1139,10 @@ declare -a MAKEVARS
  if [[ -n "$CONFIG_CC_IS_CLANG" ]]; then
  	MAKEVARS+=("CC=${KPATCH_CC_PREFIX}${CLANG}")
  	MAKEVARS+=("HOSTCC=clang")
