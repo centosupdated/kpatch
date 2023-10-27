@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.8
-Release:	1.1%{?dist}
+Release:	1.2%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -25,6 +25,9 @@ Patch104:       0104-kpatch-build-add-support-for-clang-pgo.patch
 Patch105:       0105-create-diff-object-ignore-section-.rel.llvm.call-gra.patch
 Patch106:       0106-kpatch-build-Run-objtool-on-thinlto-files.patch
 Patch107:       0107-kpatch-build-skip-more-symbols-in-locals_match.patch
+Patch108:       0108-kpatch-build-Fix-setlocalversion-issue-with-6.3-kern.patch
+Patch109:       0109-kpatch-build-ignore-changes-in-.comment-section.patch
+Patch110:       0110-kpatch-build-handle-init-version-timestamp.o.patch
 
 # kpatch-dnf backports (inactive -- for future reference)
 #Patch200:	0200-foo-bar-etcetera.patch
@@ -82,6 +85,9 @@ kpatch-patch packages updates.
 %patch105 -p1
 %patch106 -p1
 %patch107 -p1
+%patch108 -p1
+%patch109 -p1
+%patch110 -p1
 
 %setup -D -T -a 1
 
@@ -124,6 +130,9 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Fri Oct 27 2023 Davide Cavalca <dcavalca@centosproject.org> - 0.9.8-1.2
+- Backport three upstream fixes
+
 * Wed Mar 15 2023 Davide Cavalca <dcavalca@centosproject.org> - 0.9.8-1.1
 - Update to 0.9.8
 - Refresh clang PGO patches
