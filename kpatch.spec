@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.7
-Release:	2%{?dist}
+Release:	3%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -94,6 +94,10 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Fri May 3 2024 Joe Lawrence <joe.lawrence@redhat.com> 0.9.7-3
+- Fix cs10 build error on missing `make` command
+- Fix "warning: %%patchN is deprecated"
+
 * Wed Nov 16 2022 Yannick Cote <ycote@redhat.com> 0.9.7-2
 - augment kpatch-dnf package versioning to satisfy build (rhbz#2121212)
 
