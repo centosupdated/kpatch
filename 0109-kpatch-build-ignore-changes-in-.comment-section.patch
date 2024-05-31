@@ -1,7 +1,7 @@
 From 101bfb58f0111b3e4032645125b5b259454750d4 Mon Sep 17 00:00:00 2001
 From: Song Liu <song@kernel.org>
 Date: Fri, 20 Oct 2023 13:55:04 -0700
-Subject: [PATCH 2/3] kpatch-build: ignore changes in .comment section
+Subject: [PATCH 109/112] kpatch-build: ignore changes in .comment section
 
 .comment section contains compiler version number of compiler(s) used to
 generate the object file. With LTO, it is possible that cross file inlining
@@ -26,5 +26,5 @@ index 4e3341e..4ce0766 100644
  			sec->ignore = 1;
  	}
 -- 
-2.41.0
+2.45.1
 

@@ -2,7 +2,7 @@
 
 Name:		kpatch
 Version:	0.9.8
-Release:	1.2%{?dist}
+Release:	1.3%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -28,6 +28,8 @@ Patch107:       0107-kpatch-build-skip-more-symbols-in-locals_match.patch
 Patch108:       0108-kpatch-build-Fix-setlocalversion-issue-with-6.3-kern.patch
 Patch109:       0109-kpatch-build-ignore-changes-in-.comment-section.patch
 Patch110:       0110-kpatch-build-handle-init-version-timestamp.o.patch
+Patch111:       0111-kpatch-build-Ignore-missing-PARA_STRUCT_SIZE-for-6.8.patch
+Patch112:       0112-kpatch-build-Always-do-LLVM-1-with-CONFIG_CC_IS_CLAN.patch
 
 # kpatch-dnf backports (inactive -- for future reference)
 #Patch200:	0200-foo-bar-etcetera.patch
@@ -88,6 +90,8 @@ kpatch-patch packages updates.
 %patch108 -p1
 %patch109 -p1
 %patch110 -p1
+%patch111 -p1
+%patch112 -p1
 
 %setup -D -T -a 1
 
@@ -130,6 +134,9 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Fri May 31 2024 Davide Cavalca <dcavalca@centosproject.org> - 0.9.8-1.3
+- Backport two more fixes and refresh patches
+
 * Fri Oct 27 2023 Davide Cavalca <dcavalca@centosproject.org> - 0.9.8-1.2
 - Backport three upstream fixes
 

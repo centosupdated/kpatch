@@ -1,7 +1,7 @@
 From 85344cf524cccc7b8e10bf04ed38a0f586bffd10 Mon Sep 17 00:00:00 2001
 From: Sumanth Korikkar <sumanthk@linux.ibm.com>
 Date: Tue, 21 Feb 2023 15:28:21 +0100
-Subject: [PATCH] support ubsan for kpatch
+Subject: [PATCH 100/112] support ubsan for kpatch
 
 ubsan generates .data..Lubsan_data* sections as follows:
 
@@ -128,5 +128,5 @@ index f2596b1..2ccc181 100644
  
  	return false;
 -- 
-2.37.3
+2.45.1
 

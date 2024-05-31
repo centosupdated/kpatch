@@ -1,7 +1,7 @@
 From 1b77c087cbaf667d9ce140a7a5885bba7cca59d1 Mon Sep 17 00:00:00 2001
 From: Yonghong Song <yonghong.song@linux.dev>
 Date: Fri, 20 Oct 2023 14:21:30 -0700
-Subject: [PATCH 3/3] kpatch-build: handle init/version-timestamp.o
+Subject: [PATCH 110/112] kpatch-build: handle init/version-timestamp.o
 
 init/version-timestamp.c is introduced after 5.19.
    2df8220cc511  kbuild: build init/built-in.a just once
@@ -42,5 +42,5 @@ index 429f214..3af1918 100755
  	mkdir -p "output/$(dirname "$i")"
  	cd "$BUILDDIR" || die
 -- 
-2.41.0
+2.45.1
 

@@ -1,7 +1,7 @@
 From 3db1cfb91b9b2b7cf6c5564995c446567baa371a Mon Sep 17 00:00:00 2001
 From: Song Liu <song@kernel.org>
 Date: Fri, 3 Feb 2023 10:28:16 -0800
-Subject: [PATCH 102/107] kpatch-build: support CONFIG_LTO_CLANG_THIN
+Subject: [PATCH 102/112] kpatch-build: support CONFIG_LTO_CLANG_THIN
 
 Support CONFIG_LTO_CLANG_THIN with ld.lld --lto-obj-path option.
 
@@ -183,5 +183,5 @@ index 2a3d264..7e9e1be 100755
  					break
  					;;
 -- 
-2.37.3
+2.45.1
 

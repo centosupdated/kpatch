@@ -1,7 +1,7 @@
 From 19c4942a1415d0f99c910949ba55c95ddcc5a976 Mon Sep 17 00:00:00 2001
 From: Song Liu <songliubraving@fb.com>
 Date: Wed, 13 Oct 2021 01:03:55 -0700
-Subject: [PATCH 104/107] kpatch-build: add support for clang pgo
+Subject: [PATCH 104/112] kpatch-build: add support for clang pgo
 
 For clang with Profile-Guided Optimization (PGO), profile data is needed
 to compile the livepatch properly. Add option -p|--profile-data, which
@@ -69,5 +69,5 @@ index f712578..fc9f92b 100755
  	MAKEVARS+=("CC=${KPATCH_CC_PREFIX}${GCC}")
  fi
 -- 
-2.37.3
+2.45.1
 

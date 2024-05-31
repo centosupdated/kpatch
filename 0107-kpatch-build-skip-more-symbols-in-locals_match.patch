@@ -1,7 +1,7 @@
 From b479edd20f6083c65cda9c9277cc54cc56ce0939 Mon Sep 17 00:00:00 2001
 From: Song Liu <song@kernel.org>
 Date: Wed, 15 Mar 2023 11:21:31 -0700
-Subject: [PATCH 107/107] kpatch-build: skip more symbols in locals_match
+Subject: [PATCH 107/112] kpatch-build: skip more symbols in locals_match
 
 Skip table_sym  with maybe_discarded_sym() == true. This is probably only
 needed for LTO build.
@@ -34,5 +34,5 @@ index 2ccc181..c8844f8 100644
  			    !strcmp(sym->name, table_sym->name)) {
  				found = 1;
 -- 
-2.37.3
+2.45.1
 

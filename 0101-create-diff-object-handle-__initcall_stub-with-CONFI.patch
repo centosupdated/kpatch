@@ -1,7 +1,7 @@
 From 3672db9de548ed4ed5e87089a1263f6b5ddc4a11 Mon Sep 17 00:00:00 2001
 From: Song Liu <song@kernel.org>
 Date: Mon, 13 Feb 2023 15:14:32 -0800
-Subject: [PATCH 101/107] create-diff-object: handle __initcall_stub with
+Subject: [PATCH 101/112] create-diff-object: handle __initcall_stub with
  CONFIG_LTO_CLANG
 
 The kernel use a special __initcall_stub() with CONFIG_LTO_CLANG to avoid
@@ -62,5 +62,5 @@ index 2d7b072..fec57b8 100644
  		if (!*s1)
  			return 0;
 -- 
-2.37.3
+2.45.1
 

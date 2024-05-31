@@ -1,7 +1,7 @@
 From 764a57b1756dffba9bf7c990f752dbd739ea149f Mon Sep 17 00:00:00 2001
 From: Song Liu <song@kernel.org>
 Date: Mon, 6 Mar 2023 22:43:43 -0800
-Subject: [PATCH 106/107] kpatch-build: Run objtool on thinlto files
+Subject: [PATCH 106/112] kpatch-build: Run objtool on thinlto files
 
 In this way, CDO should generate patches with required sections, such as
 the .orc sections.
@@ -40,5 +40,5 @@ index fc9f92b..938e88f 100755
  
  		# create-diff-object orig.o patched.o parent-name parent-symtab
 -- 
-2.37.3
+2.45.1
 

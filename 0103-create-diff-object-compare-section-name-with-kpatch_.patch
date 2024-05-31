@@ -1,7 +1,7 @@
 From 47d1b39ba7686e2368c1ad24af274dfd9f54ecf9 Mon Sep 17 00:00:00 2001
 From: Song Liu <songliubraving@fb.com>
 Date: Wed, 13 Oct 2021 00:10:20 -0700
-Subject: [PATCH 103/107] create-diff-object: compare section name with
+Subject: [PATCH 103/112] create-diff-object: compare section name with
  kpatch_section_function_name
 
 Profile-Guided Optimization (PGO) uses profiling data to help the compiler
@@ -48,5 +48,5 @@ index fec57b8..e88cb3b 100644
  
  			if (is_ubsan_sec(sec_orig->name))
 -- 
-2.37.3
+2.45.1
 
