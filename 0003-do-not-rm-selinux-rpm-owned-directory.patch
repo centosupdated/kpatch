@@ -15,10 +15,9 @@ consistency.
 RHEL-only.
 
 Signed-off-by: Yannick Cote <ycote@redhat.com>
-diff -Nupr kpatch-0.9.4.old/kpatch/kpatch kpatch-0.9.4/kpatch/kpatch
---- kpatch-0.9.4.old/kpatch/kpatch	2021-08-26 15:31:07.000000000 -0400
-+++ kpatch-0.9.4/kpatch/kpatch	2022-06-10 12:19:55.791538218 -0400
-@@ -584,7 +584,6 @@ case "$1" in
+--- a/kpatch/kpatch
++++ b/kpatch/kpatch
+@@ -610,7 +610,6 @@ case "$1" in
  	echo "uninstalling $PATCH ($KVER)"
  	rm -f "$MODULE" || die "failed to uninstall module $PATCH"
  	rmdir --ignore-fail-on-non-empty "$INSTALLDIR/$KVER" || die "failed to remove directory $INSTALLDIR/$KVER"

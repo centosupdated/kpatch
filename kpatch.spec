@@ -1,8 +1,8 @@
 %define kpatch_dnf_ver	0.4
 
 Name:		kpatch
-Version:	0.9.8
-Release:	1.4%{?dist}
+Version:	0.9.10
+Release:	0.1%{?dist}
 Summary:	Dynamic kernel patch manager
 
 Group:		System Environment/Kernel
@@ -17,22 +17,34 @@ Patch1:		0002-kpatch-clarify-unload-unsupport.patch
 Patch2:		0003-do-not-rm-selinux-rpm-owned-directory.patch
 
 # Upstream backports
-Patch100:       0100-support-ubsan-for-kpatch.patch
-Patch101:       0101-create-diff-object-handle-__initcall_stub-with-CONFI.patch
-Patch102:       0102-kpatch-build-support-CONFIG_LTO_CLANG_THIN.patch
-Patch103:       0103-create-diff-object-compare-section-name-with-kpatch_.patch
-Patch104:       0104-kpatch-build-add-support-for-clang-pgo.patch
-Patch105:       0105-create-diff-object-ignore-section-.rel.llvm.call-gra.patch
-Patch106:       0106-kpatch-build-Run-objtool-on-thinlto-files.patch
-Patch107:       0107-kpatch-build-skip-more-symbols-in-locals_match.patch
-Patch108:       0108-kpatch-build-Fix-setlocalversion-issue-with-6.3-kern.patch
-Patch109:       0109-kpatch-build-ignore-changes-in-.comment-section.patch
-Patch110:       0110-kpatch-build-handle-init-version-timestamp.o.patch
-Patch111:       0111-kpatch-build-Ignore-missing-PARA_STRUCT_SIZE-for-6.8.patch
-Patch112:       0112-kpatch-build-Always-do-LLVM-1-with-CONFIG_CC_IS_CLAN.patch
+Patch100:	0100-create-diff-object-avoid-reloc-type-collisions-on-el.patch
+Patch101:	0101-aarch64-create-diff-object-implementation.patch
+Patch102:	0102-aarch64-kmod-kpatch-syscall.h-add-aarch64-helper.patch
+Patch103:	0103-aarch64-kpatch-build-aarch64-implementation.patch
+Patch104:	0104-aarch64-documentation-update.patch
+Patch105:	0105-arm64-Skip-offset-check-in-kpatch_bundle_symbols.patch
+Patch106:	0106-Ignore-symbols-like-.Ltmp-ID.patch
+Patch107:	0107-create-diff-object-handle-__initcall_stub-with-CONFI.patch
+Patch108:	0108-kpatch-build-support-CONFIG_LTO_CLANG_THIN.patch
+Patch109:	0109-create-diff-object-compare-section-name-with-kpatch_.patch
+Patch110:	0110-kpatch-build-add-support-for-clang-pgo.patch
+Patch111:	0111-create-diff-object-ignore-section-.rel.llvm.call-gra.patch
+Patch112:	0112-kpatch-build-Run-objtool-on-thinlto-files.patch
+Patch113:	0113-kpatch-build-skip-more-symbols-in-locals_match.patch
+Patch114:	0114-kpatch-build-ignore-changes-in-.comment-section.patch
+Patch115:	0115-kpatch-build-handle-init-version-timestamp.o.patch
+Patch116:	0116-kpatch-build-Ignore-missing-PARA_STRUCT_SIZE-for-6.8.patch
+Patch117:	0117-kpatch-build-Always-do-LLVM-1-with-CONFIG_CC_IS_CLAN.patch
+Patch118:	0118-kpatch-build-lto-sed-logic-for-lto-obj-path-in-newer.patch
 
 # kpatch-dnf backports (inactive -- for future reference)
 #Patch200:	0200-foo-bar-etcetera.patch
+
+BuildRequires:	make
+
+Requires:	bash kmod binutils
+Recommends:	kpatch-dnf
+
 
 %description
 kpatch is a live kernel patch module manager.  It allows the user to manage
@@ -42,14 +54,12 @@ patch the kernel without rebooting.
 %package -n kpatch-build
 Summary:	Build tool for kpatch
 BuildRequires:	gcc kernel-devel elfutils elfutils-devel
-ExcludeArch:	aarch64
 
 %description -n kpatch-build
 kpatch-build is a tool to build patches for kpatch.
 
 %package -n kpatch-runtime
 Summary:	Dynamic kernel patch manager
-BuildRequires:	make
 Requires:	bash kmod binutils
 Suggests:	kpatch-dnf
 Provides:	kpatch = %{version}-%{release}
@@ -80,25 +90,13 @@ kpatch-patch packages updates.
 %patch -P 1 -p1
 %patch -P 2 -p1
 # Use this to apply upstream patches to kpatch
-%patch -P 100 -p1
-%patch -P 101 -p1
-%patch -P 102 -p1
-%patch -P 103 -p1
-%patch -P 104 -p1
-%patch -P 105 -p1
-%patch -P 106 -p1
-%patch -P 107 -p1
-%patch -P 108 -p1
-%patch -P 109 -p1
-%patch -P 110 -p1
-%patch -P 111 -p1
-%patch -P 112 -p1
+%autopatch -p1 -m 100 -M 199
 
 %setup -D -T -a 1
 
 # Use this to apply patches to kpatch-dnf (inactive)
 #cd kpatch-dnf-%{kpatch_dnf_ver}
-#%patch200 -p1
+#patch -P 200 -p1
 #cd ..
 
 %build
@@ -135,6 +133,13 @@ echo "To enable automatic kpatch-patch subscription, run:"
 echo -e "\t$ dnf kpatch auto"
 
 %changelog
+* Tue Feb 11 2025 Michel Lind <salimma@centosproject.org> - 0.9.10-0.1
+- Update to 0.9.10
+- Enable kpatch-build on aarch64
+- Rebase EL-only patches
+- Refresh clang PGO patches
+- Switch to autopatch for easier application of upstream patches
+
 * Wed Jun 12 2024 Davide Cavalca <dcavalca@centosproject.org> - 0.9.8-1.4
 - Merge upstream changes for c10s into Hyperscale
 

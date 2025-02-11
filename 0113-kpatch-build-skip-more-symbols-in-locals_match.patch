@@ -1,18 +1,19 @@
-From b479edd20f6083c65cda9c9277cc54cc56ce0939 Mon Sep 17 00:00:00 2001
+From da29a415b056b0b18f7adc58af8787b41cf53a33 Mon Sep 17 00:00:00 2001
 From: Song Liu <song@kernel.org>
 Date: Wed, 15 Mar 2023 11:21:31 -0700
-Subject: [PATCH 107/112] kpatch-build: skip more symbols in locals_match
+Subject: [PATCH 113/118] kpatch-build: skip more symbols in locals_match
 
 Skip table_sym  with maybe_discarded_sym() == true. This is probably only
 needed for LTO build.
 
 Signed-off-by: Song Liu <song@kernel.org>
+(cherry picked from commit b479edd20f6083c65cda9c9277cc54cc56ce0939)
 ---
  kpatch-build/lookup.c | 4 ++++
  1 file changed, 4 insertions(+)
 
 diff --git a/kpatch-build/lookup.c b/kpatch-build/lookup.c
-index 2ccc181..c8844f8 100644
+index bd2b732..52ac2ee 100644
 --- a/kpatch-build/lookup.c
 +++ b/kpatch-build/lookup.c
 @@ -107,6 +107,8 @@ static bool locals_match(struct lookup_table *table, int idx,
@@ -34,5 +35,5 @@ index 2ccc181..c8844f8 100644
  			    !strcmp(sym->name, table_sym->name)) {
  				found = 1;
 -- 
-2.45.1
+2.48.1
 

@@ -1,7 +1,7 @@
-From 47d1b39ba7686e2368c1ad24af274dfd9f54ecf9 Mon Sep 17 00:00:00 2001
+From 9633ff14e80449b2001d6e49884fce896e1ffd41 Mon Sep 17 00:00:00 2001
 From: Song Liu <songliubraving@fb.com>
 Date: Wed, 13 Oct 2021 00:10:20 -0700
-Subject: [PATCH 103/112] create-diff-object: compare section name with
+Subject: [PATCH 109/118] create-diff-object: compare section name with
  kpatch_section_function_name
 
 Profile-Guided Optimization (PGO) uses profiling data to help the compiler
@@ -18,15 +18,16 @@ To correlate these functions properly, use kpatch_section_function_name()
 in kpatch_correlate_sections() to find matching sections.
 
 Signed-off-by: Song Liu <songliubraving@fb.com>
+(cherry picked from commit 47d1b39ba7686e2368c1ad24af274dfd9f54ecf9)
 ---
  kpatch-build/create-diff-object.c | 7 +++++--
  1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/kpatch-build/create-diff-object.c b/kpatch-build/create-diff-object.c
-index fec57b8..e88cb3b 100644
+index 22a0155..61e1477 100644
 --- a/kpatch-build/create-diff-object.c
 +++ b/kpatch-build/create-diff-object.c
-@@ -1053,6 +1053,8 @@ static void kpatch_correlate_section(struct section *sec_orig,
+@@ -1101,6 +1101,8 @@ static void kpatch_correlate_section(struct section *sec_orig,
  		kpatch_correlate_symbol(sec_orig->sym, sec_patched->sym);
  }
  
@@ -35,7 +36,7 @@ index fec57b8..e88cb3b 100644
  static void kpatch_correlate_sections(struct list_head *seclist_orig,
  		struct list_head *seclist_patched)
  {
-@@ -1062,8 +1064,9 @@ static void kpatch_correlate_sections(struct list_head *seclist_orig,
+@@ -1110,8 +1112,9 @@ static void kpatch_correlate_sections(struct list_head *seclist_orig,
  		if (sec_orig->twin)
  			continue;
  		list_for_each_entry(sec_patched, seclist_patched, list) {
@@ -48,5 +49,5 @@ index fec57b8..e88cb3b 100644
  
  			if (is_ubsan_sec(sec_orig->name))
 -- 
-2.45.1
+2.48.1
 
