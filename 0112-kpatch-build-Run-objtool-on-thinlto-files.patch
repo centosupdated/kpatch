@@ -1,21 +1,22 @@
-From 764a57b1756dffba9bf7c990f752dbd739ea149f Mon Sep 17 00:00:00 2001
+From 1c5ab108926fff4392884a890fc4db7d79800f3b Mon Sep 17 00:00:00 2001
 From: Song Liu <song@kernel.org>
 Date: Mon, 6 Mar 2023 22:43:43 -0800
-Subject: [PATCH 106/112] kpatch-build: Run objtool on thinlto files
+Subject: [PATCH 112/118] kpatch-build: Run objtool on thinlto files
 
 In this way, CDO should generate patches with required sections, such as
 the .orc sections.
 
 Signed-off-by: Song Liu <song@kernel.org>
+(cherry picked from commit 764a57b1756dffba9bf7c990f752dbd739ea149f)
 ---
  kpatch-build/kpatch-build | 10 ++++++++++
  1 file changed, 10 insertions(+)
 
 diff --git a/kpatch-build/kpatch-build b/kpatch-build/kpatch-build
-index fc9f92b..938e88f 100755
+index d35ede4..4dd72ef 100755
 --- a/kpatch-build/kpatch-build
 +++ b/kpatch-build/kpatch-build
-@@ -1212,6 +1212,9 @@ fi
+@@ -1384,6 +1384,9 @@ fi
  
  if [[ -n "$CONFIG_LTO_CLANG" ]]; then
  	DIFF_OBJS="$TEMPDIR/thinlto_objs"
@@ -25,7 +26,7 @@ index fc9f92b..938e88f 100755
  else
  	DIFF_OBJS="$TEMPDIR/changed_objs"
  fi
-@@ -1314,6 +1317,13 @@ for i in $FILES; do
+@@ -1486,6 +1489,13 @@ for i in $FILES; do
  			# skip .thinlto file without any functions
  			num_func=$("$READELF" --symbols "orig/$i" | grep -c FUNC)
  			[[ $num_func -eq 0 ]] && continue
@@ -40,5 +41,5 @@ index fc9f92b..938e88f 100755
  
  		# create-diff-object orig.o patched.o parent-name parent-symtab
 -- 
-2.45.1
+2.48.1
 

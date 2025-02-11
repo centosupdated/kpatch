@@ -1,22 +1,23 @@
-From c147ddf8a343c1de68ac306deb7ddc942d0f50bb Mon Sep 17 00:00:00 2001
+From 750e7cf0dbf33290f86e845ccaabce512187f6ce Mon Sep 17 00:00:00 2001
 From: Song Liu <song@kernel.org>
 Date: Thu, 30 May 2024 11:48:03 -0700
-Subject: [PATCH 111/112] kpatch-build: Ignore missing PARA_STRUCT_SIZE for
+Subject: [PATCH 116/118] kpatch-build: Ignore missing PARA_STRUCT_SIZE for
  6.8.0+ kernels
 
 struct paravirt_patch_site was removed in 6.8.0+ kernels. We should not
 fail kpatch-build for missing PARA_STRUCT_SIZE.
 
 Signed-off-by: Song Liu <song@kernel.org>
+(cherry picked from commit c147ddf8a343c1de68ac306deb7ddc942d0f50bb)
 ---
  kpatch-build/kpatch-build | 9 ++++++++-
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/kpatch-build/kpatch-build b/kpatch-build/kpatch-build
-index 3af1918..29624da 100755
+index 7f60ca0..5bc1c85 100755
 --- a/kpatch-build/kpatch-build
 +++ b/kpatch-build/kpatch-build
-@@ -236,6 +236,11 @@ support_klp_replace()
+@@ -275,6 +275,11 @@ support_klp_replace()
  	fi
  }
  
@@ -28,7 +29,7 @@ index 3af1918..29624da 100755
  find_dirs() {
  	if [[ -e "$SCRIPTDIR/create-diff-object" ]]; then
  		# git repo
-@@ -426,7 +431,9 @@ find_special_section_data() {
+@@ -468,7 +473,9 @@ find_special_section_data() {
  	[[ ${check[i]} && -z "$PRINTK_INDEX_STRUCT_SIZE" ]] && die "can't find special struct pi_entry size"
  	[[ ${check[j]} && -z "$JUMP_STRUCT_SIZE" ]] && die "can't find special struct jump_entry size"
  	[[ ${check[o]} && -z "$ORC_STRUCT_SIZE" ]] && die "can't find special struct orc_entry size"
@@ -40,5 +41,5 @@ index 3af1918..29624da 100755
  
  	save_env
 -- 
-2.45.1
+2.48.1
 

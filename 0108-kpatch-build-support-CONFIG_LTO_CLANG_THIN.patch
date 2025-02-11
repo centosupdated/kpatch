@@ -1,7 +1,7 @@
-From 3db1cfb91b9b2b7cf6c5564995c446567baa371a Mon Sep 17 00:00:00 2001
+From fc9c9f6cdd6fd9edc4db86d202b8e0d5e249c7ee Mon Sep 17 00:00:00 2001
 From: Song Liu <song@kernel.org>
 Date: Fri, 3 Feb 2023 10:28:16 -0800
-Subject: [PATCH 102/112] kpatch-build: support CONFIG_LTO_CLANG_THIN
+Subject: [PATCH 108/118] kpatch-build: support CONFIG_LTO_CLANG_THIN
 
 Support CONFIG_LTO_CLANG_THIN with ld.lld --lto-obj-path option.
 
@@ -24,32 +24,18 @@ To achieve this, we need:
 [1] https://github.com/dynup/kpatch/issues/1320
 
 Signed-off-by: Song Liu <song@kernel.org>
+(cherry picked from commit 3db1cfb91b9b2b7cf6c5564995c446567baa371a)
 ---
- kpatch-build/kpatch-build | 59 +++++++++++++++++++++++++++++++++------
- kpatch-build/kpatch-cc    | 18 ++++++++++++
- 2 files changed, 68 insertions(+), 9 deletions(-)
+ kpatch-build/kpatch-build | 53 ++++++++++++++++++++++++++++++++++-----
+ kpatch-build/kpatch-cc    | 18 +++++++++++++
+ 2 files changed, 65 insertions(+), 6 deletions(-)
 
 diff --git a/kpatch-build/kpatch-build b/kpatch-build/kpatch-build
-index 45e8b14..f712578 100755
+index 643d85c..57b00c5 100755
 --- a/kpatch-build/kpatch-build
 +++ b/kpatch-build/kpatch-build
-@@ -173,11 +173,11 @@ cleanup() {
- 	# restore original vmlinux if it was overwritten by sourcedir build
- 	[[ -e "$TEMPDIR/vmlinux" ]] && mv -f "$TEMPDIR/vmlinux" "$KERNEL_SRCDIR/"
- 
--	# restore original link-vmlinux.sh if we updated it for the build
-+	# restore any files that were modified for the build
- 	[[ -e "$TEMPDIR/link-vmlinux.sh" ]] && mv -f "$TEMPDIR/link-vmlinux.sh" "$KERNEL_SRCDIR/scripts"
--
--	# restore original Makefile.modfinal if we updated it for the build
- 	[[ -e "$TEMPDIR/Makefile.modfinal" ]] && mv -f "$TEMPDIR/Makefile.modfinal" "$KERNEL_SRCDIR/scripts"
-+	[[ -e "$TEMPDIR/Makefile.build" ]] && mv -f "$TEMPDIR/Makefile.build" "$KERNEL_SRCDIR/scripts"
-+	[[ -e "$TEMPDIR/Makefile" ]] && mv -f "$TEMPDIR/Makefile" "$KERNEL_SRCDIR"
- 
- 	[[ "$DEBUG" -eq 0 ]] && rm -rf "$TEMPDIR"
- 	rm -rf "$RPMTOPDIR"
-@@ -1054,6 +1054,23 @@ if [[ -n "$CONFIG_DEBUG_INFO_BTF" ]]; then
- 	fi
+@@ -1223,6 +1223,23 @@ if [[ "$CONFIG_LD_ORPHAN_WARN_LEVEL" == "error" ]]; then
+ 	sed -i 's/--orphan-handling=[$](CONFIG_LD_ORPHAN_WARN_LEVEL)/--orphan-handling="warn"/g' "$KERNEL_SRCDIR/Makefile" || die
  fi
  
 +if [[ -n "$CONFIG_LTO_CLANG" ]]; then
@@ -59,11 +45,11 @@ index 45e8b14..f712578 100755
 +	[[ -x "$VMLINUX" ]] && die "For kernel with CONFIG_LTO_CLANG, please supply vmlinux.o instead of vmlinux via -v|--vmlinux option."
 +
 +	# update Makefile so that ld.lld generate vmlinux.o.thinlto.o* files for vmlinux.o
-+	cp -f "$KERNEL_SRCDIR/Makefile" "$TEMPDIR/Makefile" || die
++	backup_kernel_file "Makefile"
 +	sed -i "s/--thinlto-cache-dir=\$(extmod_prefix).thinlto-cache/--lto-obj-path=vmlinux.o.thinlto.o/g" "$KERNEL_SRCDIR"/Makefile
 +
 +	# update scripts/Makefile.build so that ld.lld generate XX.o.thinlto.o* files for modules
-+	cp -f "$KERNEL_SRCDIR/scripts/Makefile.build" "$TEMPDIR/Makefile.build" || die
++	backup_kernel_file "scripts/Makefile.build"
 +	sed -i "s/\$(ld_flags)/\$(ld_flags) --lto-obj-path=\$@.thinlto.o/g" "$KERNEL_SRCDIR"/scripts/Makefile.build
 +
 +	export KPATCH_CC_LTO=1
@@ -72,7 +58,7 @@ index 45e8b14..f712578 100755
  if [[ -n "$CONFIG_CC_IS_CLANG" ]]; then
  	echo "WARNING: Clang support is experimental"
  fi
-@@ -1174,9 +1191,14 @@ if [[ -n "$CONFIG_MODVERSIONS" ]]; then
+@@ -1346,9 +1363,14 @@ if [[ -n "$CONFIG_MODVERSIONS" ]]; then
  	trace_on
  fi
  
@@ -88,7 +74,7 @@ index 45e8b14..f712578 100755
  do
  	mkdir -p "$TEMPDIR/patched/$(dirname "$i")" || die
  	cp -f "$BUILDDIR/$i" "$TEMPDIR/patched/$i" || die
-@@ -1205,7 +1227,8 @@ if [[ -z "$MODNAME" ]] ; then
+@@ -1377,7 +1399,8 @@ if [[ -z "$MODNAME" ]] ; then
  
  	MODNAME="$(module_name_string "$MODNAME")"
  fi
@@ -98,7 +84,7 @@ index 45e8b14..f712578 100755
  cd "$TEMPDIR" || die
  mkdir output
  declare -a objnames
-@@ -1229,7 +1252,11 @@ for i in $FILES; do
+@@ -1401,7 +1424,11 @@ for i in $FILES; do
  
  	mkdir -p "output/$(dirname "$i")"
  	cd "$BUILDDIR" || die
@@ -111,7 +97,7 @@ index 45e8b14..f712578 100755
  	cd "$TEMPDIR" || die
  	if [[ -e "orig/$i" ]]; then
  		if [[ -n $OOT_MODULE ]]; then
-@@ -1246,16 +1273,30 @@ for i in $FILES; do
+@@ -1418,16 +1445,30 @@ for i in $FILES; do
  		else
  			KOBJFILE_NAME=$(basename "${KOBJFILE%.ko}")
  			KOBJFILE_NAME="${KOBJFILE_NAME//-/_}"
@@ -143,8 +129,8 @@ index 45e8b14..f712578 100755
 +
  		# create-diff-object orig.o patched.o parent-name parent-symtab
  		#		     Module.symvers patch-mod-name output.o
- 		"$TOOLSDIR"/create-diff-object $CDO_FLAGS "orig/$i" "patched/$i" "$KOBJFILE_NAME" \
-@@ -1308,7 +1349,7 @@ fi
+ 		"$TOOLSDIR"/create-diff-object "${CDO_FLAGS[@]}" "orig/$i" "patched/$i" "$KOBJFILE_NAME" \
+@@ -1480,7 +1521,7 @@ fi
  cd "$TEMPDIR/output" || die
  # $KPATCH_LDFLAGS and result of find used as list, no quotes.
  # shellcheck disable=SC2086,SC2046
@@ -154,10 +140,10 @@ index 45e8b14..f712578 100755
  if [[ "$USE_KLP" -eq 1 ]]; then
  	cp -f "$TEMPDIR"/patch/tmp_output.o "$TEMPDIR"/patch/output.o || die
 diff --git a/kpatch-build/kpatch-cc b/kpatch-build/kpatch-cc
-index 2a3d264..7e9e1be 100755
+index 5456179..85189e1 100755
 --- a/kpatch-build/kpatch-cc
 +++ b/kpatch-build/kpatch-cc
-@@ -79,6 +79,24 @@ elif [[ "$TOOLCHAINCMD" =~ ^(.*-)?ld || "$TOOLCHAINCMD" =~ ^(.*-)?ld.lld ]] ; th
+@@ -81,6 +81,24 @@ elif [[ "$TOOLCHAINCMD" =~ ^(.*-)?ld || "$TOOLCHAINCMD" =~ ^(.*-)?ld.lld ]] ; th
  					args+=(--warn-unresolved-symbols)
  					break
  					;;
@@ -183,5 +169,5 @@ index 2a3d264..7e9e1be 100755
  					break
  					;;
 -- 
-2.45.1
+2.48.1
 
